@@ -1,0 +1,9 @@
+# agent / editor scaffolding
+.claude/
+
+# working backups
+*.bak
+
+# OS cruft
+Thumbs.db
+.DS_Store
