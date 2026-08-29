@@ -311,28 +311,31 @@ html{scrollbar-color:var(--brass) var(--cream)}
 @media(prefers-reduced-motion:reduce){.hdr{animation:none}}
 .mark{font-family:var(--serif);font-size:clamp(21px,2vw,26px);font-weight:400;
   letter-spacing:.03em;line-height:1;color:#F7F5F0;
-  text-shadow:0 1px 0 rgba(0,0,0,.55)}
+  text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mark em{font-style:normal;color:var(--brass-lt)}
 .nav{display:flex;align-items:center;gap:36px}
-.nav-links{position:relative;display:flex;gap:clamp(20px,2vw,32px);
-  font-size:13.5px;font-weight:500;color:rgba(247,245,240,.72)}
-.nav-links a{transition:color .35s var(--ease)}
-.nav-links a:hover{color:#F7F5F0}
-.nav-links a[aria-current="page"]{color:#F7F5F0}
+.nav-links{position:relative;display:flex;gap:clamp(18px,1.9vw,30px);
+  font-size:12px;font-weight:600;letter-spacing:.115em;text-transform:uppercase;
+  color:#F0EDE6}
+/* the bar behind these is a photograph, so the type needs its own shadow to
+   stay readable across the light and dark patches of the marble */
+.nav-links a{transition:color .35s var(--ease);
+  text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.28)}
+.nav-links a:hover{color:var(--brass-lt)}
+.nav-links a[aria-current="page"]{color:var(--brass-lt)}
 /* one brass rule that slides to whichever item you are on */
 .nav-ind{position:absolute;left:0;bottom:-8px;height:1.5px;width:0;
   background:linear-gradient(90deg,var(--brass),#F2E0C2);opacity:0;
   transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s ease;
   pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nav-ind{transition:none}}
-.nav-links a{transition:color .35s}
-.nav-links a:hover{color:var(--brass)}
 .hdr-r{display:flex;align-items:center;gap:clamp(14px,1.4vw,20px)}
 .hdr-r::before{content:"";width:1px;height:20px;background:rgba(247,245,240,.16);flex:0 0 auto}
 .langs{position:relative;padding-right:clamp(14px,1.4vw,20px)}
 .langs::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
   width:1px;height:20px;background:rgba(247,245,240,.16)}
 .langs{display:flex;gap:10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(247,245,240,.45)}
+  color:rgba(247,245,240,.62)}
 .langs a{transition:color .3s}
 .langs a:hover{color:rgba(247,245,240,.85)}
 .langs a.on{color:var(--brass-lt)}
@@ -988,7 +991,8 @@ main>section.brands{min-height:0;display:block;padding-top:22px;padding-bottom:2
   }
   .hdr.open .nav-links::before{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(9,11,13,.86),rgba(9,11,13,.94))}
-  .hdr.open .nav-links a{position:relative;z-index:2;
+  .hdr.open .nav-links{text-transform:none;letter-spacing:0}
+  .hdr.open .nav-links a{position:relative;z-index:2;text-shadow:none;
     padding:clamp(12px,2.2vh,20px) 0;font-family:var(--serif);font-weight:300;
     font-size:clamp(28px,8vw,42px);letter-spacing:-.01em;color:#F7F5F0;
     border-bottom:1px solid rgba(247,245,240,.10);
